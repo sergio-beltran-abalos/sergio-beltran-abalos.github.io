@@ -19,18 +19,6 @@ def choose(language, spanish, english):
 
 PROJECTS = [
     {
-        "image": "robot-station", "detail_image": "robot-vision", "repo": "4dof-pcb-screwing-manipulator",
-        "category": ("Robótica y visión", "Robotics & vision"), "filters": "robotics",
-        "title": ("Manipulador de 4 GDL para atornillado de PCB", "4-DOF manipulator for automated PCB screwing"),
-        "description": ("Lideré el control de alto nivel de este robot, integrando cinemática inversa DLS, trayectorias quínticas y visión OpenCV con ROS 2 y micro-ROS.",
-                        "I led the high-level control of our robot, integrating DLS inverse kinematics, quintic trajectories and OpenCV vision with ROS 2 and micro-ROS."),
-        "metrics": [("0,8 mm", "0.8 mm", "Error medio", "Mean position error"), ("15 s", "15 s", "Ciclo medio", "Average cycle"), ("50 Hz", "50 Hz", "Control distribuido", "Distributed control")],
-        "detail": ("La arquitectura separa la planificación en ROS 2 Humble de la actuación embebida en ESP32. Las pruebas documentadas del prototipo reportaron 2 mm de error máximo y 100 % de detección de agujeros en las condiciones de la demostración. El repositorio reúne el URDF, código recuperado, diagramas y documentación del equipo.",
-                   "The system separates ROS 2 Humble planning from ESP32 actuation. Documented prototype tests reported a maximum 2 mm error and 100% screw-hole detection under the demonstration conditions. The repository includes the URDF, recovered source, diagrams and team documentation."),
-        "links": [("Código ROS 2", "ROS 2 source", GITHUB + "/4dof-pcb-screwing-manipulator/tree/main/ros2_ws"), ("Ver demostración", "Watch demo", DEMO)],
-        "tags": ["ROS 2", "ESP32", "OpenCV", "KiCad"],
-    },
-    {
         "image": "plc", "detail_image": "plc-hmi", "repo": "plc-hmi-pneumatic-hydraulic-automation",
         "category": ("Automatización industrial", "Industrial automation"), "filters": "automation",
         "title": ("Control electroneumático y electrohidráulico con PLC/HMI", "Electropneumatic & electrohydraulic PLC/HMI control"),
@@ -53,6 +41,18 @@ PROJECTS = [
                    "The team identified four Dynamixel joint dynamics using NARX and evaluated six controllers. My contribution focused on the current-based PI baseline, with a 100 Hz control loop and genetic optimization."),
         "links": [("Modelos MATLAB", "MATLAB models", GITHUB + "/openmanipulator-x-intelligent-control/tree/main/matlab"), ("Pruebas físicas", "Hardware demos", GITHUB + "/openmanipulator-x-intelligent-control/tree/main/videos")],
         "tags": ["MATLAB/Simulink", "NARX", "GA-PI", "Dynamixel"],
+    },
+    {
+        "image": "robot-station", "detail_image": "robot-vision", "repo": "4dof-pcb-screwing-manipulator",
+        "category": ("Robótica y visión", "Robotics & vision"), "filters": "robotics",
+        "title": ("Manipulador de 4 GDL para atornillado de PCB", "4-DOF manipulator for automated PCB screwing"),
+        "description": ("Lideré el control de alto nivel de este robot, integrando cinemática inversa DLS, trayectorias quínticas y visión OpenCV con ROS 2 y micro-ROS.",
+                        "I led the high-level control of our robot, integrating DLS inverse kinematics, quintic trajectories and OpenCV vision with ROS 2 and micro-ROS."),
+        "metrics": [("0,8 mm", "0.8 mm", "Error medio", "Mean position error"), ("15 s", "15 s", "Ciclo medio", "Average cycle"), ("50 Hz", "50 Hz", "Control distribuido", "Distributed control")],
+        "detail": ("La arquitectura separa la planificación en ROS 2 Humble de la actuación embebida en ESP32. Las pruebas documentadas del prototipo reportaron 2 mm de error máximo y 100 % de detección de agujeros en las condiciones de la demostración. El repositorio reúne el URDF, código recuperado, diagramas y documentación del equipo.",
+                   "The system separates ROS 2 Humble planning from ESP32 actuation. Documented prototype tests reported a maximum 2 mm error and 100% screw-hole detection under the demonstration conditions. The repository includes the URDF, recovered source, diagrams and team documentation."),
+        "links": [("Código ROS 2", "ROS 2 source", GITHUB + "/4dof-pcb-screwing-manipulator/tree/main/ros2_ws"), ("Ver demostración", "Watch demo", DEMO)],
+        "tags": ["ROS 2", "ESP32", "OpenCV", "KiCad"],
     },
     {
         "image": "glove", "detail_image": "glove-poster", "repo": "soft-robotic-rehab-glove-ric",
@@ -80,7 +80,7 @@ PROJECTS = [
 ]
 
 
-def project_card(project, language, prefix, featured=False):
+def project_card(project, language, prefix):
     t = lambda pair: choose(language, *pair)
     title = t(project["title"])
     metrics = "".join(f'<div><strong>{escape(t((m[0], m[1])))}</strong><span>{escape(t((m[2], m[3])))}</span></div>' for m in project["metrics"])
@@ -93,7 +93,7 @@ def project_card(project, language, prefix, featured=False):
         detail = f'<a class="case-link" href="projects/{case["slug"]}/">{choose(language, "Ver caso de estudio", "View case study")} <span aria-hidden="true">→</span></a>'
     else:
         detail = f'<details><summary>{choose(language, "Detalles del proyecto", "Project details")}</summary><div class="details-body"><p>{escape(t(project["detail"]))}</p>{detail_photo}</div></details>'
-    return f'''<article class="project{' featured' if featured else ''}" data-category="{project['filters']}">
+    return f'''<article class="project" data-category="{project['filters']}">
       <div class="project-photo"><img src="{prefix}assets/{project['image']}.webp" alt="{escape(title)}" loading="lazy"><span class="photo-label">{escape(t(project['category']))}</span></div>
       <div class="project-content"><h3>{escape(title)}</h3><p>{escape(t(project['description']))}</p><div class="project-metrics">{metrics}</div>
       <div class="tags">{tags}</div>{detail}<div class="project-links">{links_html}</div></div>
@@ -104,7 +104,7 @@ def render(language):
     tr = lambda es, en: choose(language, es, en)
     prefix = "" if language == "es" else "../"
     lang = language.upper()
-    cards = "\n".join(project_card(project, language, prefix, i == 0) for i, project in enumerate(PROJECTS))
+    cards = "\n".join(project_card(project, language, prefix) for project in PROJECTS)
     title = tr("Sergio Beltran Abalos | Portafolio de Ingeniería Mecatrónica", "Sergio Beltran Abalos | Mechatronics Engineering Portfolio")
     description = tr("Portafolio de Sergio Beltran Abalos, presidente de IEEE RAS UTEC e investigador de pregrado. Proyectos de robótica, control, automatización e instrumentación.", "Portfolio of Sergio Beltran Abalos, IEEE RAS UTEC Chair and undergraduate researcher. Robotics, motion control, automation and instrumentation projects.")
     nav = (("proyectos", "Proyectos", "Projects"), ("experiencia", "Experiencia", "Experience"), ("formacion", "Formación", "Education"), ("contacto", "Contacto", "Contact"))
@@ -114,7 +114,7 @@ def render(language):
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title><meta name="description" content="{escape(description)}">
-  <meta name="theme-color" content="#f5f2ed"><meta property="og:title" content="{title}"><meta property="og:description" content="{escape(description)}"><meta property="og:type" content="website"><meta property="og:locale" content="{tr('es_PE','en_US')}"><meta property="og:locale:alternate" content="{tr('en_US','es_PE')}"><meta property="og:image" content="{SITE}assets/share-{language}.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{tr('Sergio Beltran Abalos, portafolio de ingeniería y manipulador robótico','Sergio Beltran Abalos, engineering portfolio and robotic manipulator')}"><meta property="og:url" content="{SITE}{'en/' if language == 'en' else ''}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}assets/share-{language}.jpg?v=3"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{escape(description)}">
+  <meta name="theme-color" content="#f5f2ed"><meta property="og:title" content="{title}"><meta property="og:description" content="{escape(description)}"><meta property="og:type" content="website"><meta property="og:locale" content="{tr('es_PE','en_US')}"><meta property="og:locale:alternate" content="{tr('en_US','es_PE')}"><meta property="og:image" content="{SITE}assets/share-{language}.jpg?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{tr('Sergio Beltran Abalos, portafolio de ingeniería con proyectos de automatización, control, investigación e instrumentación','Sergio Beltran Abalos, engineering portfolio featuring automation, control, research and instrumentation projects')}"><meta property="og:url" content="{SITE}{'en/' if language == 'en' else ''}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}assets/share-{language}.jpg?v=4"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{escape(description)}">
   <link rel="canonical" href="{SITE}{'en/' if language == 'en' else ''}"><link rel="alternate" hreflang="es" href="{SITE}"><link rel="alternate" hreflang="en" href="{SITE}en/">
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}styles.css"><script defer src="{prefix}script.js"></script>
 </head>
@@ -129,8 +129,13 @@ def render(language):
       <div class="hero-cv"><span>{tr('Descargar CV', 'Download CV')}</span><div><a href="{prefix}cv/Sergio_Beltran_Robotics_{lang}.pdf" download>{tr('Robótica y control', 'Robotics & control')} <b>PDF ↓</b></a><a href="{prefix}cv/Sergio_Beltran_CV_{lang}.pdf" download>{tr('Automatización', 'Automation')} <b>PDF ↓</b></a></div></div>
       <div class="hero-social"><a href="{LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="{EMAIL}">{tr('Correo', 'Email')} ↗</a></div>
       <p class="availability"><span class="dot"></span>{tr('Lima, Perú · Prácticas desde enero de 2027', 'Lima, Peru · Internship availability from January 2027')}</p>
-    </div><figure class="hero-figure"><img src="{prefix}assets/robot.webp" alt="{tr('Prototipo físico del manipulador robótico diseñado por el equipo', 'Physical robotic manipulator prototype built by our team')}" fetchpriority="high"><figcaption><span>{tr('Manipulador 4 GDL · UTEC', '4-DOF manipulator · UTEC')}</span><a href="{DEMO}" target="_blank" rel="noopener noreferrer">{tr('Ver en acción', 'Watch it in action')} <span aria-hidden="true">↗</span></a></figcaption></figure></section>
-    <section class="quick-facts wrap" aria-label="{tr('Datos destacados', 'Highlights')}"><div><strong>0{tr(',', '.')}8 mm</strong><span>{tr('Error medio del manipulador PCB', 'Mean PCB manipulator position error')}</span></div><div><strong>10</strong><span>{tr('Integrantes de la directiva RAS', 'Members of the RAS executive board')}</span></div><div><strong>{tr('Quinto superior', 'Top 12.05%')}</strong><span>{tr('Mérito académico del semestre 2026-2', 'Academic standing in the 2026-2 term')}</span></div></section>
+    </div><div class="hero-showcase" aria-label="{tr('Áreas de trabajo', 'Areas of work')}">
+      <figure class="showcase-tile"><img src="{prefix}assets/plc.webp" alt="{tr('Banco Festo con PLC Siemens S7-1200', 'Festo training bench with Siemens S7-1200 PLC')}" fetchpriority="high"><figcaption><strong>{tr('Automatización', 'Automation')}</strong><span>Siemens PLC / HMI</span></figcaption></figure>
+      <figure class="showcase-tile showcase-graph"><img src="{prefix}assets/control-result.webp" alt="{tr('Gráficas de seguimiento articular del controlador GA-PI', 'GA-PI controller joint-tracking plots')}"><figcaption><strong>{tr('Control inteligente', 'Intelligent control')}</strong><span>OpenMANIPULATOR-X</span></figcaption></figure>
+      <figure class="showcase-tile showcase-glove"><img src="{prefix}assets/glove.webp" alt="{tr('Prototipo de guante robótico blando para rehabilitación', 'Soft robotic rehabilitation glove prototype')}"><figcaption><strong>{tr('Investigación', 'Research')}</strong><span>RIC · UTEC</span></figcaption></figure>
+      <figure class="showcase-tile"><img src="{prefix}assets/cubesat.webp" alt="{tr('CubeSat NEX-Sat y sistema de adquisición de datos', 'NEX-Sat CubeSat and data acquisition system')}"><figcaption><strong>{tr('Instrumentación', 'Instrumentation')}</strong><span>NEX-Sat 1U</span></figcaption></figure>
+    </div></section>
+    <section class="quick-facts wrap" aria-label="{tr('Datos destacados', 'Highlights')}"><div><strong>5</strong><span>{tr('Proyectos técnicos con evidencia', 'Technical projects with documented evidence')}</span></div><div><strong>10</strong><span>{tr('Integrantes de la directiva RAS', 'Members of the RAS executive board')}</span></div><div><strong>{tr('Quinto superior', 'Top 12.05%')}</strong><span>{tr('Mérito académico del semestre 2026-2', 'Academic standing in the 2026-2 term')}</span></div></section>
     <section class="section wrap" id="proyectos"><div class="section-heading"><div><p class="eyebrow">{tr('Portafolio técnico', 'Engineering portfolio')}</p><h2>{tr('Proyectos seleccionados', 'Selected projects')}</h2></div><p>{tr('Casos de estudio, mi contribución personal y resultados de las pruebas en robótica, control y automatización.', 'Case studies, my personal contribution and test results in robotics, control and automation.')}</p></div>
       <div class="filters" role="group" aria-label="{tr('Filtrar proyectos', 'Filter projects')}"><button type="button" class="active" data-filter="all" aria-pressed="true">{tr('Todos', 'All')}</button><button type="button" data-filter="robotics" aria-pressed="false">{tr('Robótica y control', 'Robotics & control')}</button><button type="button" data-filter="automation" aria-pressed="false">{tr('Automatización', 'Automation')}</button><button type="button" data-filter="research" aria-pressed="false">{tr('Investigación', 'Research')}</button></div><div class="project-grid">{cards}</div><p id="filter-status" class="sr-only" aria-live="polite"></p>
       <div class="other-work"><h3>{tr('Otros proyectos', 'Other projects')}</h3><div class="other-grid"><article><h4>{tr('Planta de ensamblaje automatizada', 'Automated assembly plant')}</h4><p>{tr('Línea virtual de transporte y pick-and-place con Factory I/O, lógica Ladder, neumática, vacío y diseño CAD en Fusion 360.', 'Virtual conveyor and pick-and-place line with Factory I/O, Ladder logic, pneumatics, vacuum and Fusion 360 CAD.')}</p><span class="minor">Factory I/O · Siemens S7-1200</span></article><article><h4>{tr('Plataforma robótica cuadrúpeda', 'Quadruped robotics platform')}</h4><p>{tr('Proyecto en desarrollo de IEEE RAS UTEC con AWS, combinando locomoción por aprendizaje por refuerzo y razonamiento de alto nivel.', 'Ongoing IEEE RAS UTEC project with AWS, combining reinforcement-learning locomotion and high-level reasoning.')}</p><span class="minor">{tr('En desarrollo', 'Ongoing')} · RL · Amazon Bedrock</span></article><article><h4>Aethera Pulse + Ruta</h4><p>{tr('Prototipo de servicios estudiantiles con un solucionador de horarios y evaluación con datos sintéticos.', 'Student services prototype with a scheduling solver and synthetic-data evaluation.')}</p><a class="text-link" href="{GITHUB}/aethera-m5" target="_blank" rel="noopener noreferrer">{tr('Repositorio', 'Repository')} ↗</a> <a class="text-link" href="https://youtu.be/JFBAkNGrbpo" target="_blank" rel="noopener noreferrer">Demo ↗</a></article><article><h4>{tr('Análisis de bienestar estudiantil UTEC', 'UTEC student wellbeing analysis')}</h4><p>{tr('Análisis estadístico en R/RStudio de 201 observaciones y 29 variables, con visualizaciones y un informe de resultados.', 'R/RStudio statistical analysis of 201 observations and 29 variables, with visualizations and a results report.')}</p><a class="text-link" href="{GITHUB}/utec-student-wellbeing-statistical-analysis" target="_blank" rel="noopener noreferrer">{tr('Repositorio', 'Repository')} ↗</a> <a class="text-link" href="{SITE}utec-student-wellbeing-statistical-analysis/" target="_blank" rel="noopener noreferrer">{tr('Informe', 'Report')} ↗</a></article></div></div>
