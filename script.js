@@ -22,3 +22,22 @@ for (const filter of filters) {
       : `${visibleCount} projects visible`;
   });
 }
+
+
+// Clips play only while visible, never automatically when the visitor prefers reduced motion.
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+for (const wrapper of document.querySelectorAll('.clip')) {
+  const video = wrapper.querySelector('video');
+  const toggle = wrapper.querySelector('.clip-toggle');
+  let wanted = !reducedMotion;
+  let visible = false;
+  const update = () => {
+    if (wanted && visible) video.play().catch(() => {});
+    else video.pause();
+    toggle.classList.toggle('paused', !wanted);
+    toggle.setAttribute('aria-label', wanted ? toggle.dataset.pause : toggle.dataset.play);
+  };
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => { wanted = !wanted; update(); });
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }, { threshold: 0.25 }).observe(wrapper);
+}
