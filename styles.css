@@ -214,3 +214,4 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.035em}h
 .project-content{padding:18px}
 .experience-card>div{padding:18px}
 }
+.clip+.photo-label{white-space:nowrap;font-size:12px;padding:6px 10px}

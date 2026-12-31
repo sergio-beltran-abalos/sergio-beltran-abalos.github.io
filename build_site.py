@@ -20,8 +20,8 @@ def choose(language, spanish, english):
 PROJECTS = [
     {
         "image": "humanoid-soccer", "clip": "humanoid-soccer", "card_clip": "humanoid-box", "detail_image": None, "repo": "humanoid-classical-control",
-        "category": ("Robótica humanoide · simulación", "Humanoid robotics · simulation"), "filters": "robotics",
-        "title": ("Control de cuatro robots humanoides", "Control of four humanoid robots"),
+        "category": ("Simulación · PyBullet", "Simulation · PyBullet"), "filters": "robotics",
+        "title": ("Control de cuerpo completo basado en modelo para robots humanoides", "Model-based whole-body control of humanoid robots"),
         "description": ("Programé en Python el equilibrio, la caminata, la visión y el control de fuerza de cuatro humanoides en PyBullet, con métodos basados en modelo. Uno encuentra una pelota con su cámara y la patea al arco; otro traslada una caja de 3 kg.",
                         "I programmed balance, walking, vision and force control for four humanoids in PyBullet using model-based methods. One finds a ball with its camera and kicks it into the goal; another carries a 3 kg box."),
         "metrics": [("20 de 20", "20 of 20", "Caminatas sin caer (H1‑2)", "Walks without falling (H1‑2)"), ("7,0 px", "7.0 px", "Error al seguir la pelota (Hi)", "Ball-tracking error (Hi)")],
@@ -132,7 +132,7 @@ def render(language):
   <title>{title}</title><meta name="description" content="{escape(description)}">
   <meta name="theme-color" content="#f5f2ed"><meta property="og:title" content="{title}"><meta property="og:description" content="{escape(description)}"><meta property="og:type" content="website"><meta property="og:locale" content="{tr('es_PE','en_US')}"><meta property="og:locale:alternate" content="{tr('en_US','es_PE')}"><meta property="og:image" content="{SITE}assets/share-{language}.jpg?v=5"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{tr('Sergio Beltran Abalos, portafolio de ingeniería','Sergio Beltran Abalos, engineering portfolio')}"><meta property="og:url" content="{SITE}{'en/' if language == 'en' else ''}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}assets/share-{language}.jpg?v=5"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{escape(description)}">
   <link rel="canonical" href="{SITE}{'en/' if language == 'en' else ''}"><link rel="alternate" hreflang="es" href="{SITE}"><link rel="alternate" hreflang="en" href="{SITE}en/">
-  <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">{FONTS}<link rel="stylesheet" href="{prefix}styles.css?v=6"><script defer src="{prefix}script.js?v=6"></script>
+  <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">{FONTS}<link rel="stylesheet" href="{prefix}styles.css?v=7"><script defer src="{prefix}script.js?v=6"></script>
 </head>
 <body>
   <a class="skip" href="#main">{tr('Saltar al contenido', 'Skip to content')}</a>
@@ -147,7 +147,7 @@ def render(language):
       <p class="availability"><span class="dot"></span>{tr('Lima, Perú · Prácticas desde enero de 2027', 'Lima, Peru · Internship availability from January 2027')}</p>
     </div>
       <div class="hero-media">
-        <figure class="hero-main">{clip(prefix + 'assets/humanoid-soccer', tr('Un robot humanoide simulado busca una pelota con su cámara, camina y la patea', 'A simulated humanoid robot finds a ball with its camera, walks to it and kicks it'), language, eager=True)}<figcaption><a href="projects/humanoid-control/"><strong>{tr('Humanoide que ve, camina y patea', 'Humanoid that sees, walks and kicks')}</strong><span>{tr('Simulación en PyBullet', 'PyBullet simulation')} →</span></a></figcaption></figure>
+        <figure class="hero-main">{clip(prefix + 'assets/humanoid-soccer', tr('Un robot humanoide simulado busca una pelota con su cámara, camina y la patea', 'A simulated humanoid robot finds a ball with its camera, walks to it and kicks it'), language, eager=True)}<figcaption><a href="projects/humanoid-control/"><strong>{tr('Locomoción y visión en humanoides', 'Humanoid locomotion and vision')}</strong><span>{tr('Simulación en PyBullet', 'PyBullet simulation')} →</span></a></figcaption></figure>
         <figure>{clip(prefix + 'assets/manipulator-real', tr('OpenMANIPULATOR-X físico siguiendo trayectorias articulares', 'Physical OpenMANIPULATOR-X tracking joint trajectories'), language, eager=True)}<figcaption><a href="projects/openmanipulator-control/"><strong>{tr('Control por corriente', 'Current-based control')}</strong><span>{tr('Robot real', 'Real robot')} →</span></a></figcaption></figure>
         <figure><img src="{prefix}assets/robot-vision.webp" alt="{tr('Detección de agujeros de una PCB con visión computacional', 'Computer-vision detection of PCB screw holes')}"><figcaption><a href="projects/pcb-manipulator/"><strong>{tr('Visión para PCB', 'PCB vision')}</strong><span>{tr('Robot real', 'Real robot')} →</span></a></figcaption></figure>
       </div></section>
